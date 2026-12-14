@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rainfall Predictor</title>
+    <style>
+        body {
+            background-color: #eaf0f6;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+        h2 {
+            color: #195190;
+        }
+        .form {
+            margin-top: 20px;
+        }
+        .prediction {
+            font-weight: bold;
+            margin-top: 20px;
+            color: #195190;
+        }
+    </style>
+</head>
+<body>
+    <h2>Will it rain tomorrow?</h2>
+    <form method="POST" class="form">
+        <label>Humidity:</label>
+        <input type="number" name="humidity" step="0.1" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <p class="prediction">Prediction: {{ emoji }} {{ prediction }}</p>
+    {% endif %}
+</body>
+</html>
